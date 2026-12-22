@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Can Sophia get toys?</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d9ecff">
+  <meta name="apple-mobile-web-app-title" content="Toy Meter">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <h1>Can Sophia get toys?</h1>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Change the meter" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <div class="meter" id="meter" role="meter" aria-label="Good behavior meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <svg viewBox="0 0 360 214" aria-hidden="true">
+          <g class="track" id="track"></g>
+          <g class="fill" id="fill"></g>
+          <g id="cloudLeft"><use href="#cloud" x="0" y="158"/></g>
+          <g id="cloudRight"><use href="#cloud" x="262" y="158"/></g>
+          <g class="rider">
+            <g class="rider-star">
+              <path d="M0.0 -24.0L7.1 -9.7L22.8 -7.4L11.4 3.7L14.1 19.4L0.0 12.0L-14.1 19.4L-11.4 3.7L-22.8 -7.4L-7.1 -9.7Z"/>
+              <circle cx="-5" cy="-1" r="2"/><circle cx="5" cy="-1" r="2"/>
+              <path class="smile" d="M-4.5 4q4.5 5 9 0"/>
+            </g>
+          </g>
+          <defs>
+            <g id="cloud">
+              <path fill="#fff" d="M22 50a18 18 0 0 1-1-36 25 25 0 0 1 46-5 21 21 0 0 1 11 41Z"/>
+            </g>
+          </defs>
+        </svg>
+        <p class="answer" id="answer">NO</p>
+      </div>
+
+      <p class="count" id="count"></p>
+      <p class="message" id="message"></p>
+    </main>
+
+    <svg class="scene" viewBox="0 0 390 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path fill="#a8e0b4" d="M-400 130C-200 60-60 70 80 104S330 60 480 84s200 30 310 10V240H-400Z"/>
+      <path fill="#7fcf98" d="M-400 170C-200 130 40 120 195 150s240 10 595-10V240H-400Z"/>
+      <g class="toys">
+        <g class="bear">
+          <circle cx="170" cy="88" r="11" fill="#c98a55"/><circle cx="214" cy="88" r="11" fill="#c98a55"/>
+          <circle cx="170" cy="88" r="5.5" fill="#f3cfa6"/><circle cx="214" cy="88" r="5.5" fill="#f3cfa6"/>
+          <rect x="166" y="118" width="52" height="50" rx="24" fill="#c98a55"/>
+          <circle cx="192" cy="104" r="26" fill="#c98a55"/>
+          <ellipse cx="192" cy="112" rx="12" ry="9.5" fill="#f3cfa6"/>
+          <circle cx="183" cy="100" r="2.8" fill="#3a2260"/><circle cx="201" cy="100" r="2.8" fill="#3a2260"/>
+          <ellipse cx="192" cy="108" rx="4" ry="2.8" fill="#3a2260"/>
+        </g>
+        <g class="ball">
+          <circle cx="231" cy="118" r="17" fill="#4db6f5"/>
+          <path fill="#ffd23f" d="M231 101a17 17 0 0 1 0 34 26 26 0 0 0 0-34Z"/>
+          <path fill="#fff" d="M231 101a17 17 0 0 0 0 34 26 26 0 0 1 0-34Z"/>
+        </g>
+      </g>
+      <g class="gift">
+        <rect x="144" y="146" width="102" height="66" rx="8" fill="#ff5c8a"/>
+        <rect x="185" y="146" width="20" height="66" fill="#ffd23f"/>
+        <g class="lid">
+          <path fill="none" stroke="#ffd23f" stroke-width="8" stroke-linejoin="round" d="M195 128c-10-24-34-24-32-10 1 9 18 11 32 10Zm0 0c10-24 34-24 32-10-1 9-18 11-32 10Z"/>
+          <rect x="136" y="128" width="118" height="24" rx="8" fill="#e93d72"/>
+          <rect x="185" y="128" width="20" height="24" fill="#ffd23f"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <section class="menu" id="menu" aria-label="Change the meter" inert>
+    <div class="menu-row">
+      <button class="step down" id="down" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/></svg>
+        Lower
+      </button>
+      <button class="step up" id="up" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+        Raise
+      </button>
+    </div>
+    <button class="done" id="done" type="button">Done</button>
+  </section>
+
+  <p class="sr-only" id="live" role="status"></p>
+  <script src="app.js"></script>
+</body>
+</html>
