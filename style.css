@@ -113,11 +113,11 @@ main { text-align: center; padding-top: clamp(12px, 4vh, 40px); }
 .answer {
   position: absolute;
   inset: auto 0 6%;
-  font-size: min(21vw, 6rem);
+  font-size: min(14.5vw, 4.4rem);
   font-weight: 900;
   line-height: 1;
 }
-.full .answer { color: var(--pink); animation: pop .7s .3s cubic-bezier(.3, 1.8, .5, 1) backwards; }
+.full .answer { font-size: min(21vw, 6rem); color: var(--pink); animation: pop .7s .3s cubic-bezier(.3, 1.8, .5, 1) backwards; }
 
 .count { margin-top: 14px; font-size: 1.25rem; font-weight: 700; }
 .message {

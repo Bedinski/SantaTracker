@@ -1,7 +1,7 @@
 # Can Sophia get toys?
 
 A one-page phone app. A rainbow fills up as Sophia earns it. When it is full, the
-answer changes from NO to YES.
+answer changes from SOON to YES.
 
 - Tap the menu button (top right) to move the meter up or down.
 - The meter has 10 steps. To change that, edit `STEPS` in `app.js`.

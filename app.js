@@ -31,7 +31,7 @@
     const full = level === STEPS;
     app.classList.toggle('full', full);
     app.style.setProperty('--progress', level / STEPS);
-    $('answer').textContent = full ? 'YES' : 'NO';
+    $('answer').textContent = full ? 'YES' : 'SOON';
     $('count').textContent = `${level} out of ${STEPS}`;
     $('message').textContent = full ? FULL : NOT_YET;
     meter.setAttribute('aria-valuemax', STEPS);
