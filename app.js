@@ -89,5 +89,32 @@
     if (e.key === STORAGE_KEY || e.key === null) { level = load(); render(); }
   });
 
+  // GitHub Pages lets phones keep old copies of the app for 10 minutes, and a Home Screen
+  // app can stay open for days. Look for a newer version each time the app is shown.
+  const FILES = ['./', document.currentScript.src, document.querySelector('link[rel=stylesheet]').href];
+  const readFiles = (cache) => Promise.all(FILES.map(async (url) => {
+    const response = await fetch(url, { cache });
+    if (!response.ok) throw new Error(response.status);
+    return response.text();
+  })).then((texts) => texts.join('\n'));
+
+  const running = readFiles('force-cache').catch(() => null);
+  let lastReload = 0;
+  try { lastReload = Number(sessionStorage.getItem('last-update')); } catch { /* no storage */ }
+
+  async function update() {
+    if (document.hidden || Date.now() - lastReload < 60000) return;
+    try {
+      const current = await running;
+      const latest = await readFiles('no-cache');
+      if (current === null || current === latest || !menu.inert) return;
+      sessionStorage.setItem('last-update', Date.now());
+      location.reload();
+    } catch { /* offline: keep using this version */ }
+  }
+
+  document.addEventListener('visibilitychange', update);
+  update();
+
   render();
 })();
