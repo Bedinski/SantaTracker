@@ -5,7 +5,7 @@
     [158, '#ff5c8a'], [143, '#ff9a4d'], [128, '#ffd23f'],
     [113, '#4fcf9a'], [98, '#4db6f5'],
   ];
-  const NOT_YET = 'Sophia needs to keep being a good listener and behave, and be nice to her parents to raise the meter.';
+  const NOT_YET = 'Sophia is a great listener and needs to continue being great!';
   const FULL = 'SOPHIA CAN GET TOYS!';
 
   const $ = (id) => document.getElementById(id);
