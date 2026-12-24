@@ -14,3 +14,8 @@ answer changes from SOON to YES.
 There is no build step. `common.js` holds what both pages share.
 Pushing to `main` publishes it with `.github/workflows/pages.yml`
 (Settings > Pages > Source must be "GitHub Actions").
+
+## Tests
+
+`npm install`, then `npm test`. The tests check the word problems and tap through both pages.
+They also run on GitHub for every push, and `main` is only published when they pass.
