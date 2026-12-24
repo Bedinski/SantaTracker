@@ -27,12 +27,13 @@ button {
   border: 0;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 
 .app {
-  --progress: 0;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -68,6 +69,7 @@ h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; text-wrap: balance;
 
 .menu-button {
   flex: none;
+  color: inherit;
   width: 52px;
   height: 52px;
   display: grid;
@@ -76,7 +78,7 @@ h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; text-wrap: balance;
   background: #fff;
 }
 svg { display: block; }
-.menu-button svg, .step svg {
+.menu-button svg, .step svg, .pad svg {
   width: 28px;
   fill: none;
   stroke: currentColor;
@@ -87,7 +89,7 @@ svg { display: block; }
 
 main { text-align: center; padding-top: clamp(12px, 4vh, 40px); }
 
-.meter { position: relative; }
+.meter { --progress: 0; position: relative; }
 .meter svg { width: 100%; overflow: visible; }
 .track, .fill { fill: none; stroke-width: 15.5; }
 .track { opacity: .2; }
@@ -128,15 +130,113 @@ main { text-align: center; padding-top: clamp(12px, 4vh, 40px); }
   line-height: 1.4;
   text-wrap: balance;
 }
-.full .message {
+.math.full .message, .full .message {
   color: var(--pink);
-  font-size: clamp(1.9rem, 9.500vw, 2.6rem);
+  font-size: clamp(1.9rem, 9.5vw, 2.6rem);
   font-weight: 900;
   line-height: 1.1;
 }
 
+.big-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 340px;
+  min-height: 60px;
+  margin: 18px auto 0;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: var(--pink);
+  color: #fff;
+  font-size: clamp(1.2rem, 6vw, 1.375rem);
+  font-weight: 700;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.big-button.quiet { background: #fff; color: var(--ink); }
+.big-button:active, .pad button:active { transform: scale(.96); }
+
+/* Math page */
+[hidden] { display: none !important; }
+.math { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.math main { flex: 1; display: flex; flex-direction: column; padding-top: 8px; }
+.math [tabindex]:focus { outline: none; }
+
+.stars { display: flex; gap: 6px; }
+.stars svg { width: 40px; overflow: visible; }
+.stars path { fill: #fff; stroke: #b9a9dc; stroke-width: 3; stroke-linejoin: round; }
+.stars .won path { fill: #ffd23f; stroke: var(--ink); }
+.stars .won:last-of-type, .stars .won:not(:has(+ .won)) { animation: pop .6s cubic-bezier(.3, 1.8, .5, 1); }
+
+.problem-text {
+  margin: auto 0;
+  padding: 8px 0;
+  font-size: clamp(1.375rem, 6.4vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.picture { --dot: min(28px, (100vw - 90px) / var(--per-row)); display: grid; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.dots { display: grid; grid-template-columns: repeat(var(--per-row), var(--dot)); gap: 5px; }
+.dots i { width: var(--dot); height: var(--dot); border-radius: 50%; border: 3px solid transparent; }
+.dots .one { background: #d81b60; }
+.dots .two { background: #1c7fc4; }
+.dots .empty { background: #fff; border: 3px dashed var(--ink); }
+.dots .gone { background: linear-gradient(45deg, transparent 42%, var(--ink) 42% 58%, transparent 58%), #d9cfee; }
+.feedback { min-height: 1.4em; font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+
+.entry {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  min-width: 120px;
+  height: clamp(52px, 8vh, 64px);
+  margin: 4px 0 10px;
+  padding: 4px 20px 0;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+.entry.blank { color: #8d7bb5; }
+.entry.right { background: #c9f2d6; animation: pop .5s cubic-bezier(.3, 1.8, .5, 1); }
+.entry.wobble { animation: wobble .4s; }
+
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pad button {
+  min-height: clamp(44px, 7.5vh, 68px);
+  display: grid;
+  place-items: center;
+  padding: 4px 0 0;
+  border-radius: 18px;
+  background: #fff;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+.pad .erase { background: #e4defa; padding: 0; }
+.pad .check { background: var(--pink); color: #fff; padding: 0; }
+.pad .check[aria-disabled="true"] { opacity: .4; }
+.pad svg { width: 34px; }
+/* Next takes the place of the number pad, so the problem stays put */
+.controls { display: grid; }
+.controls > * { grid-area: 1 / 1; }
+.pad[inert] { visibility: hidden; }
+.controls .big-button { max-width: none; margin-top: 8px; align-self: start; }
+.menu-button:disabled { visibility: hidden; }
+@media (max-height: 600px) { .problem-text { font-size: 1.25rem; } }
+
+.finish .meter { margin-top: clamp(8px, 5vh, 48px); }
+.finish .answer { font-size: min(21vw, 6rem); color: var(--pink); }
+.finish .message { font-size: 1.5rem; font-weight: 700; }
+.finish-buttons { margin-top: auto; padding-top: 24px; }
+.finish-buttons .big-button { margin-top: 10px; }
+
 .scene {
-  flex: 1 0 140px;
+  flex: 1 0 100px;
   overflow: visible;
   width: calc(100% + 32px);
   min-height: 0;
@@ -187,6 +287,7 @@ main { text-align: center; padding-top: clamp(12px, 4vh, 40px); }
 .sr-only { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @keyframes pop { from { transform: scale(.4); } }
+@keyframes wobble { 25% { transform: translateX(-10px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-5px); } }
 @keyframes fall { to { transform: translate(var(--drift), 105vh) rotate(var(--spin)); } }
 
 @media (prefers-reduced-motion: reduce) {

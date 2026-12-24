@@ -11,7 +11,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="app" id="app">
@@ -24,29 +24,12 @@
 
     <main>
       <div class="meter" id="meter" role="meter" aria-label="Good behavior meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
-        <svg viewBox="0 0 360 214" aria-hidden="true">
-          <g class="track" id="track"></g>
-          <g class="fill" id="fill"></g>
-          <g id="cloudLeft"><use href="#cloud" x="0" y="158"/></g>
-          <g id="cloudRight"><use href="#cloud" x="262" y="158"/></g>
-          <g class="rider">
-            <g class="rider-star">
-              <path d="M0.0 -24.0L7.1 -9.7L22.8 -7.4L11.4 3.7L14.1 19.4L0.0 12.0L-14.1 19.4L-11.4 3.7L-22.8 -7.4L-7.1 -9.7Z"/>
-              <circle cx="-5" cy="-1" r="2"/><circle cx="5" cy="-1" r="2"/>
-              <path class="smile" d="M-4.5 4q4.5 5 9 0"/>
-            </g>
-          </g>
-          <defs>
-            <g id="cloud">
-              <path fill="#fff" d="M22 50a18 18 0 0 1-1-36 25 25 0 0 1 46-5 21 21 0 0 1 11 41Z"/>
-            </g>
-          </defs>
-        </svg>
         <p class="answer" id="answer">SOON</p>
       </div>
 
       <p class="count" id="count"></p>
       <p class="message" id="message"></p>
+      <a class="big-button" href="math.html" id="mathLabel">Earn rainbow with math</a>
     </main>
 
     <svg class="scene" viewBox="0 0 390 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -97,6 +80,7 @@
   </section>
 
   <p class="sr-only" id="live" role="status"></p>
-  <script src="app.js?v=2"></script>
+  <script src="common.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
